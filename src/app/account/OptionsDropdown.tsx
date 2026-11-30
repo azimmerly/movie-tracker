@@ -1,10 +1,9 @@
 "use client";
 
-import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
-import { DeleteAccountDialog } from "./DeleteAccountDialog";
 import { UpdateAccountDialog } from "./UpdateAccountDialog";
 
 type OptionsDropdownProps = {
@@ -12,33 +11,23 @@ type OptionsDropdownProps = {
 };
 
 export const OptionsDropdown = ({ username }: OptionsDropdownProps) => {
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isUpdateDialogOpen, setIsUpdateDialogOpen] = useState(false);
 
   const menuOptions = [
     {
-      label: "Edit account",
+      label: "Edit profile",
       icon: PencilSquareIcon,
       onClick: () => setIsUpdateDialogOpen(true),
-    },
-    {
-      label: "Delete account",
-      icon: TrashIcon,
-      onClick: () => setIsDeleteDialogOpen(true),
     },
   ] as const;
 
   return (
     <>
-      <DropdownMenu text="Options" options={menuOptions} />
+      <DropdownMenu options={menuOptions} />
       <UpdateAccountDialog
         username={username}
         open={isUpdateDialogOpen}
         onClose={() => setIsUpdateDialogOpen(false)}
-      />
-      <DeleteAccountDialog
-        open={isDeleteDialogOpen}
-        onClose={() => setIsDeleteDialogOpen(false)}
       />
     </>
   );

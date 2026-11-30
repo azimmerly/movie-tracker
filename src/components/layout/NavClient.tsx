@@ -21,8 +21,7 @@ import {
 import type { User } from "better-auth";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
-import { toast } from "sonner";
+import { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { NavLogo } from "@/components/layout/NavLogo";
@@ -31,8 +30,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import { Typography } from "@/components/ui/Typography";
-import { authClient } from "@/lib/authClient";
-import { broadcastAuthChange } from "@/utils/authBroadcast";
+import { useSignOut } from "@/utils/useSignOut";
 
 type NavClientProps = {
   user?: User;
@@ -62,29 +60,21 @@ const navLinks = [
 export const NavClient = ({ user }: NavClientProps) => {
   const router = useRouter();
   const pathname = usePathname();
+  const signOut = useSignOut();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const accountOptions = useMemo(
-    () =>
-      [
-        {
-          label: "Account",
-          icon: Cog6ToothIcon,
-          onClick: () => router.push("/account"),
-        },
-        {
-          label: "Sign out",
-          icon: ArrowRightStartOnRectangleIcon,
-          onClick: async () => {
-            toast.success("Signed out");
-            await authClient.signOut();
-            broadcastAuthChange();
-            router.refresh();
-          },
-        },
-      ] as const,
-    [router],
-  );
+  const accountOptions = [
+    {
+      label: "Account",
+      icon: Cog6ToothIcon,
+      onClick: () => router.push("/account"),
+    },
+    {
+      label: "Sign out",
+      icon: ArrowRightStartOnRectangleIcon,
+      onClick: signOut,
+    },
+  ] as const;
 
   return (
     <>

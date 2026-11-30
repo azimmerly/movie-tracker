@@ -59,7 +59,7 @@ export const UpdateAccountDialog = ({
       open={open}
       onClose={onClose}
       onTransitionEnd={() => reset({ name: username })}
-      header={{ icon: PencilSquareIcon, title: "Edit account" }}
+      header={{ icon: PencilSquareIcon, title: "Edit profile" }}
     >
       <form
         className="flex flex-col gap-4"

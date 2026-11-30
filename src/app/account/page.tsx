@@ -8,7 +8,9 @@ import { Card } from "@/components/ui/Card";
 import { Typography } from "@/components/ui/Typography";
 import { formatDate } from "@/utils/formatDate";
 import { formatUserId } from "@/utils/formatUserId";
+import { DeleteAccountButton } from "./DeleteAccountButton";
 import { OptionsDropdown } from "./OptionsDropdown";
+import { SignOutButton } from "./SignOutButton";
 
 const PROVIDER_LABELS = {
   credential: "Email & Password",
@@ -31,11 +33,11 @@ const Account = async () => {
 
   return (
     <>
-      <div className="mb-8 flex items-center justify-between">
-        <Typography.H1>Account</Typography.H1>
-        <OptionsDropdown username={user.name} />
-      </div>
-      <Card className="p-5 sm:p-6">
+      <Typography.H1 className="mb-8">Account</Typography.H1>
+      <Card className="relative p-5 sm:p-6">
+        <div className="absolute top-4 right-4 sm:top-5 sm:right-5">
+          <OptionsDropdown username={user.name} />
+        </div>
         <div className="flex flex-col items-center gap-4 sm:flex-row">
           <Avatar user={user} className="size-15" />
           <div className="flex w-full flex-col gap-0.5 text-center sm:text-left">
@@ -65,6 +67,10 @@ const Account = async () => {
             <span className="font-medium">Sign-in method: </span>
             {provider}
           </Typography.Small>
+        </div>
+        <div className="mt-6 flex flex-col gap-2.5 border-t border-mist-200 pt-5 sm:flex-row dark:border-mist-800">
+          <SignOutButton className="w-full sm:w-fit" />
+          <DeleteAccountButton className="w-full sm:w-fit" />
         </div>
       </Card>
     </>
