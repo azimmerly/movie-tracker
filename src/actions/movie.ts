@@ -71,7 +71,40 @@ const getUserMoviesOrderBy = (sort?: string) => {
   }
 };
 
-export const searchMovies = async (
+export const searchMovies = async (data: MovieSearchData) => {
+  const session = await getSession();
+  if (!session) {
+    return { success: false, message: "Not authenticated" };
+  }
+
+  try {
+    const { title } = movieSearchSchema.parse(data);
+    const movies = await searchMovieDb(title);
+
+    const addedRows = await db
+      .select({ movieId: userMovie.movieId })
+      .from(userMovie)
+      .where(
+        and(
+          eq(userMovie.userId, session.user.id),
+          inArray(
+            userMovie.movieId,
+            movies.map(({ id }) => id),
+          ),
+        ),
+      );
+
+    return {
+      success: true,
+      data: { movies, addedIds: addedRows.map(({ movieId }) => movieId) },
+    };
+  } catch (e) {
+    logError("movie/searchMovies", e);
+    return { success: false, message: "Something went wrong" };
+  }
+};
+
+export const searchMoviesForList = async (
   data: MovieSearchData,
   listId: MovieList["id"],
 ) => {
@@ -117,7 +150,7 @@ export const searchMovies = async (
       data: { movies, addedIds: addedRows.map(({ movieId }) => movieId) },
     };
   } catch (e) {
-    logError("movie/searchMovies", e);
+    logError("movie/searchMoviesForList", e);
     return { success: false, message: "Something went wrong" };
   }
 };

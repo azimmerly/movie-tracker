@@ -10,7 +10,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { searchMovies } from "@/actions/movie";
+import { searchMovies, searchMoviesForList } from "@/actions/movie";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { InputField } from "@/components/ui/InputField";
@@ -22,10 +22,10 @@ import type {
   MovieSearchResponseData,
 } from "@/types";
 import { movieSearchSchema } from "@/utils/validation/movie";
-import { SearchMovie } from "./SearchMovie";
+import { SearchResultRow } from "./SearchResultRow";
 
 type AddMovieDialogProps = {
-  listId: MovieList["id"];
+  listId?: MovieList["id"];
 };
 
 export const AddMovieDialog = ({ listId }: AddMovieDialogProps) => {
@@ -53,7 +53,9 @@ export const AddMovieDialog = ({ listId }: AddMovieDialogProps) => {
   );
 
   const handleSearchMovie = async (formData: MovieSearchData) => {
-    const res = await searchMovies(formData, listId);
+    const res = listId
+      ? await searchMoviesForList(formData, listId)
+      : await searchMovies(formData);
     if (res.success && res.data) {
       reset();
       setMovies(res.data.movies);
@@ -130,7 +132,7 @@ export const AddMovieDialog = ({ listId }: AddMovieDialogProps) => {
                 <>
                   <ul className="divide-y divide-mist-200 dark:divide-mist-800">
                     {movies.map((movie) => (
-                      <SearchMovie
+                      <SearchResultRow
                         key={movie.id}
                         movie={movie}
                         listId={listId}

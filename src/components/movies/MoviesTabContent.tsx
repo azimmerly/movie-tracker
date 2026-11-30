@@ -3,6 +3,7 @@ import { Squares2X2Icon } from "@heroicons/react/16/solid";
 import { getUserMovies } from "@/actions/movie";
 import { ActiveFilter } from "@/components/ActiveFilter";
 import { ErrorMessage } from "@/components/ErrorMessage";
+import { AddMovieDialog } from "@/components/movies/AddMovieDialog";
 import { MovieSortSelect } from "@/components/movies/MovieSortSelect";
 import { UserMovieRows } from "@/components/movies/UserMovieRows";
 import { NothingFound } from "@/components/NothingFound";
@@ -48,12 +49,16 @@ export const MoviesTabContent = async ({
   return (
     <>
       <div className="flex flex-col items-end justify-between gap-3 sm:flex-row">
-        <div className="mb-2 flex w-full min-w-0 items-center gap-1">
-          <Squares2X2Icon className="size-4 shrink-0 text-blue-600/70 dark:text-blue-500/70" />
-          <Typography.Body muted className="truncate">
-            Tracked movies
-          </Typography.Body>
-        </div>
+        {owner ? (
+          <AddMovieDialog />
+        ) : (
+          <div className="mb-2 flex w-full min-w-0 items-center gap-1">
+            <Squares2X2Icon className="size-4 shrink-0 text-blue-600/70 dark:text-blue-500/70" />
+            <Typography.Body muted className="truncate">
+              Tracked movies
+            </Typography.Body>
+          </div>
+        )}
         <div className="flex w-full shrink-0 flex-col gap-2.25 sm:w-fit sm:flex-row">
           <SearchInput placeholder="Movie title or genre" />
           <MovieSortSelect />
@@ -64,11 +69,7 @@ export const MoviesTabContent = async ({
         <UserMovieRows movies={movies} owner={owner} />
       ) : (
         <NothingFound
-          text={
-            owner
-              ? "Movies added to your lists will appear here."
-              : "No movies yet."
-          }
+          text={owner ? "Movies you add will appear here." : "No movies yet."}
         />
       )}
       <Pagination

@@ -1,11 +1,11 @@
 import { ActiveFilter } from "@/components/ActiveFilter";
+import { AddMovieDialog } from "@/components/movies/AddMovieDialog";
 import { MovieRow } from "@/components/movies/MovieRow";
 import { MovieSortSelect } from "@/components/movies/MovieSortSelect";
 import { NothingFound } from "@/components/NothingFound";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import type { Movie, MovieList, UserMovie } from "@/types";
-import { AddMovieDialog } from "./AddMovieDialog";
 import { ListMovieOptions } from "./ListMovieOptions";
 
 type MoviesListProps = {

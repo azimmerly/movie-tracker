@@ -8,7 +8,7 @@ import {
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { addMovie } from "@/actions/movie";
+import { addMovie, addUserMovie } from "@/actions/movie";
 import { MoviePoster } from "@/components/movies/MoviePoster";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -16,26 +16,28 @@ import { Typography } from "@/components/ui/Typography";
 import type { Movie, MovieList, MovieSearchResponseData } from "@/types";
 import { formatYear } from "@/utils/formatDate";
 
-type SearchMovieProps = {
+type SearchResultRowProps = {
   movie: MovieSearchResponseData[number];
-  listId: MovieList["id"];
+  listId?: MovieList["id"];
   isAdded: boolean;
   onMovieAdded: (id: Movie["id"]) => void;
   onMovieAddFailed: (id: Movie["id"]) => void;
 };
 
-export const SearchMovie = ({
+export const SearchResultRow = ({
   movie,
   listId,
   isAdded,
   onMovieAdded,
   onMovieAddFailed,
-}: SearchMovieProps) => {
+}: SearchResultRowProps) => {
   const router = useRouter();
 
   const handleAddMovie = async () => {
     onMovieAdded(movie.id);
-    const res = await addMovie({ listId, movieId: movie.id });
+    const res = listId
+      ? await addMovie({ listId, movieId: movie.id })
+      : await addUserMovie({ movieId: movie.id });
     if (res.success) {
       toast.success("Movie added");
       router.refresh();
@@ -66,7 +68,7 @@ export const SearchMovie = ({
               variant="success"
               icon={CheckCircleIcon}
               className="pointer-events-none mt-1.5"
-              text="Added to list"
+              text={listId ? "Added to list" : "In my movies"}
             />
           ) : (
             <Button
