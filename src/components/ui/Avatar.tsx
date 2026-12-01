@@ -1,16 +1,27 @@
-import type { User } from "better-auth";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
-import { getInitials } from "@/utils/getInitials";
+const GITHUB_AVATAR_HOST = "avatars.githubusercontent.com";
+
+const getAvatarSrc = (image: string) => {
+  try {
+    const url = new URL(image);
+    if (url.hostname === GITHUB_AVATAR_HOST) {
+      url.searchParams.set("s", "120");
+    }
+
+    return url.toString();
+  } catch {
+    return image;
+  }
+};
 
 type AvatarProps = {
-  user: Pick<User, "name" | "image">;
+  image?: string | null;
   className?: string;
 };
 
-export const Avatar = ({ user, className }: AvatarProps) => {
-  const { name, image } = user;
+export const Avatar = ({ image, className }: AvatarProps) => {
   const wrapperClassName = twMerge(
     "inline-block shrink-0 overflow-hidden rounded-full shadow-xs",
     className,
@@ -20,10 +31,11 @@ export const Avatar = ({ user, className }: AvatarProps) => {
     return (
       <span className={wrapperClassName}>
         <Image
-          src={image}
-          alt={name}
+          src={getAvatarSrc(image)}
+          alt=""
           width={60}
           height={60}
+          unoptimized
           draggable={false}
           className="size-full object-cover"
         />
@@ -32,23 +44,20 @@ export const Avatar = ({ user, className }: AvatarProps) => {
   }
 
   return (
-    <span className={wrapperClassName}>
+    <span
+      aria-hidden="true"
+      className={twMerge(
+        wrapperClassName,
+        "inline-flex items-center justify-center bg-mist-200 dark:bg-mist-700",
+      )}
+    >
       <svg
-        role="img"
-        aria-label={name}
+        aria-hidden="true"
         viewBox="0 0 24 24"
-        className="size-full bg-mist-200 fill-mist-500 dark:bg-mist-700 dark:fill-mist-300"
+        className="size-full fill-mist-400 dark:fill-mist-500"
       >
-        <text
-          x="12"
-          y="12"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontSize="12"
-          fontWeight="600"
-        >
-          {getInitials(name)}
-        </text>
+        <circle cx="12" cy="9" r="4.5" />
+        <ellipse cx="12" cy="23.5" rx="9.5" ry="8.5" />
       </svg>
     </span>
   );

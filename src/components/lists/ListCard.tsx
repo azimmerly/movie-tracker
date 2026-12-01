@@ -90,7 +90,7 @@ export const ListCard = ({
           muted
           className="col-start-1 flex min-w-0 items-center gap-1.25"
         >
-          <Avatar user={user} className="size-3.5 shrink-0" />
+          <Avatar image={user.image} className="size-3.5 shrink-0" />
           <span className="truncate">{user.name}</span>
         </Typography.Tiny>
         <Typography.Tiny

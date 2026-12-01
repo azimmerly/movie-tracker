@@ -31,7 +31,7 @@ const UserLayout = async ({
     <div className="flex flex-col gap-8">
       <div className="mb-2 flex flex-col gap-3 sm:gap-3.5">
         <div className="flex items-center gap-3">
-          <Avatar user={user} className="size-9" />
+          <Avatar image={user.image} className="size-9" />
           <div className="flex items-end gap-1.5">
             <Typography.H2>{user.name}</Typography.H2>
             <Typography.Large muted className="font-light sm:text-[19px]">
