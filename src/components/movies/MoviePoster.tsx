@@ -62,6 +62,7 @@ export const MoviePoster = ({
         src={getMovieImage(posterPath, size)}
         className="relative h-full w-full rounded-[inherit] shadow-xs"
         priority={priority}
+        unoptimized
         draggable={false}
       />
     </>

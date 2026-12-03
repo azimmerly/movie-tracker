@@ -1,6 +1,6 @@
 import { createFetch } from "@better-fetch/fetch";
 
-import { CACHE_ONE_DAY, MOVIE_DB_API_URL } from "@/consts";
+import { CACHE_ONE_DAY, CACHE_ONE_WEEK, MOVIE_DB_API_URL } from "@/consts";
 import { env } from "@/env";
 import type { Movie } from "@/types";
 import {
@@ -21,12 +21,14 @@ const movieDbFetch = createFetch({
   },
 });
 
+const normalizeQuery = (query: string) => query.trim().toLowerCase();
+
 export const fetchMovieDbMovie = (id: Movie["id"]) =>
   movieDbFetch("/movie/:id", {
     params: { id: id.toString() },
     query: { append_to_response: "credits" },
     output: movieDetailsResponseSchema,
-    next: { revalidate: CACHE_ONE_DAY },
+    next: { revalidate: CACHE_ONE_WEEK, tags: [`movie-${id}`] },
   });
 
 export const browseMovieDbMovies = (
@@ -38,7 +40,7 @@ export const browseMovieDbMovies = (
     return movieDbFetch("/search/movie", {
       output: movieBrowseResponseSchema,
       next: { revalidate: CACHE_ONE_DAY },
-      query: { query },
+      query: { query: normalizeQuery(query) },
     });
   }
 
@@ -60,6 +62,6 @@ export const browseMovieDbMovies = (
 export const searchMovieDbMovies = (title: string) =>
   movieDbFetch("/search/movie", {
     output: movieSearchResponseSchema,
-    query: { query: title },
+    query: { query: normalizeQuery(title) },
     next: { revalidate: CACHE_ONE_DAY },
   });
