@@ -16,6 +16,7 @@ import {
   ArrowRightStartOnRectangleIcon,
   Bars3Icon,
   Cog6ToothIcon,
+  HomeIcon as HomeOutlineIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import type { User } from "better-auth";
@@ -74,6 +75,15 @@ export const NavClient = ({ user }: NavClientProps) => {
       icon: ArrowRightStartOnRectangleIcon,
       onClick: signOut,
     },
+  ] as const;
+
+  const desktopOptions = [
+    {
+      label: "Dashboard",
+      icon: HomeOutlineIcon,
+      onClick: () => router.push("/dashboard/lists"),
+    },
+    ...accountOptions,
   ] as const;
 
   return (
@@ -142,7 +152,7 @@ export const NavClient = ({ user }: NavClientProps) => {
                     <Typography.Tiny muted>{user.email}</Typography.Tiny>
                   </div>
                 }
-                options={accountOptions}
+                options={desktopOptions}
               />
             )}
           </div>

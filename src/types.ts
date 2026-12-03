@@ -2,7 +2,11 @@ import type { InferSelectModel } from "drizzle-orm";
 import { z } from "zod";
 
 import { listMovie, movie, movieList, userMovie } from "@/lib/db/schema";
-import { addListSchema, updateListSchema } from "@/utils/validation/list";
+import {
+  addListSchema,
+  updateListSchema,
+  updateListVisibilitySchema,
+} from "@/utils/validation/list";
 import {
   addMovieSchema,
   addUserMovieSchema,
@@ -24,6 +28,9 @@ export type SignUpData = z.infer<typeof signUpSchema>;
 export type UpdateUserData = z.infer<typeof updateUserSchema>;
 export type AddListData = z.input<typeof addListSchema>;
 export type UpdateListData = z.input<typeof updateListSchema>;
+export type UpdateListVisibilityData = z.input<
+  typeof updateListVisibilitySchema
+>;
 export type MovieSearchData = z.infer<typeof movieSearchSchema>;
 export type MovieSearchResponseData = z.infer<typeof movieSearchResponseSchema>;
 export type AddMovieData = z.infer<typeof addMovieSchema>;

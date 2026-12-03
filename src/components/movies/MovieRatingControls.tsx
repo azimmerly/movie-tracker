@@ -12,6 +12,7 @@ import { twMerge } from "tailwind-merge";
 
 import { updateMovie } from "@/actions/movie";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { MAX_STARS } from "@/consts";
 import type { Movie, UpdateMovieData, UserMovie } from "@/types";
 import { updateMovieSchema } from "@/utils/validation/movie";
 
@@ -63,7 +64,7 @@ export const MovieRatingControls = ({
   };
 
   const renderStars = (rating: UserMovie["rating"]) => {
-    return Array.from({ length: 5 }, (_, index) => {
+    return Array.from({ length: MAX_STARS }, (_, index) => {
       const fullValue = (index + 1) * 2;
       const halfValue = fullValue - 1;
       const isFull = rating >= fullValue;

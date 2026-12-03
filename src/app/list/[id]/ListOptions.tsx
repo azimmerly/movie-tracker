@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { updateMovieList } from "@/actions/list";
+import { updateMovieListVisibility } from "@/actions/list";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import type { MovieList } from "@/types";
 import { DeleteListDialog } from "./DeleteListDialog";
@@ -36,7 +36,7 @@ export const ListOptions = ({ list }: ListOptionsProps) => {
       label: isPrivate ? "Make public" : "Make private",
       icon: isPrivate ? EyeIcon : EyeSlashIcon,
       onClick: async () => {
-        const res = await updateMovieList({
+        const res = await updateMovieListVisibility({
           id,
           private: !isPrivate,
         });

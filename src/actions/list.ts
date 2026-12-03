@@ -18,10 +18,19 @@ import { getSession } from "@/actions/auth";
 import { LIST_CARD_POSTERS } from "@/consts";
 import { db } from "@/lib/db";
 import { listMovie, movie, movieList, user, userMovie } from "@/lib/db/schema";
-import type { AddListData, MovieList, UpdateListData } from "@/types";
+import type {
+  AddListData,
+  MovieList,
+  UpdateListData,
+  UpdateListVisibilityData,
+} from "@/types";
 import { ascLower } from "@/utils/ascLower";
 import { logError } from "@/utils/logError";
-import { addListSchema, updateListSchema } from "@/utils/validation/list";
+import {
+  addListSchema,
+  updateListSchema,
+  updateListVisibilitySchema,
+} from "@/utils/validation/list";
 
 const getMovieListOrderBy = (sort?: string) => {
   switch (sort) {
@@ -132,6 +141,33 @@ export const updateMovieList = async (data: UpdateListData) => {
     return { success: true, data: updatedList };
   } catch (e) {
     logError("list/updateMovieList", e);
+    return { success: false, message: "Something went wrong" };
+  }
+};
+
+export const updateMovieListVisibility = async (
+  data: UpdateListVisibilityData,
+) => {
+  const session = await getSession();
+  if (!session) {
+    return { success: false, message: "Not authenticated" };
+  }
+
+  try {
+    const { id, private: isPrivate } = updateListVisibilitySchema.parse(data);
+    const [updatedList] = await db
+      .update(movieList)
+      .set({ private: isPrivate })
+      .where(and(eq(movieList.id, id), eq(movieList.userId, session.user.id)))
+      .returning({ id: movieList.id });
+
+    if (!updatedList) {
+      throw new Error("Movie list not found or unauthorized");
+    }
+
+    return { success: true, data: updatedList };
+  } catch (e) {
+    logError("list/updateMovieListVisibility", e);
     return { success: false, message: "Something went wrong" };
   }
 };

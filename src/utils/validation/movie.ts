@@ -1,9 +1,13 @@
 import { z } from "zod";
 
-import { BROWSE_MOVIES_MAX_RESULTS, BROWSE_MOVIES_PAGE_SIZE } from "@/consts";
+import {
+  BROWSE_MOVIES_MAX_RESULTS,
+  BROWSE_MOVIES_PAGE_SIZE,
+  MAX_STARS,
+} from "@/consts";
 
 const listIdSchema = z.uuid();
-const movieIdSchema = z.int().positive();
+export const movieIdSchema = z.int().positive();
 
 export const addMovieSchema = z.object({
   listId: listIdSchema,
@@ -25,7 +29,10 @@ export const deleteUserMovieSchema = z.object({
 
 export const updateMovieSchema = z.object({
   movieId: movieIdSchema,
-  rating: z.int().min(0).max(10),
+  rating: z
+    .int()
+    .min(0)
+    .max(MAX_STARS * 2),
   favorite: z.boolean(),
 });
 

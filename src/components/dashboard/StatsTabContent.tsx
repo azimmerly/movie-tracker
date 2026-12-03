@@ -6,6 +6,7 @@ import { ErrorMessage } from "@/components/ErrorMessage";
 import { StatBarList } from "@/components/dashboard/StatBarList";
 import { Card } from "@/components/ui/Card";
 import { Typography } from "@/components/ui/Typography";
+import { MAX_STARS } from "@/consts";
 
 const EmptyState = ({ message }: { message: string }) => (
   <Typography.Small muted className="mt-2 flex items-center gap-1.25">
@@ -42,7 +43,7 @@ export const StatsTabContent = async ({ userId }: StatsTabContentProps) => {
               icon: (
                 <StarIcon className="size-3.75 text-amber-400 dark:text-amber-500" />
               ),
-              percent: (avg / 5) * 100,
+              percent: (avg / MAX_STARS) * 100,
               description: `${count} film${count !== 1 ? "s" : ""}`,
             }))}
           />

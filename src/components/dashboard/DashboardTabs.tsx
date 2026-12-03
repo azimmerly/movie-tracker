@@ -14,10 +14,10 @@ type DashboardTabsProps = {
   basePath: string;
 };
 
-const TABS = [
-  { segment: "lists", icon: ListBulletIcon },
-  { segment: "movies", icon: FilmIcon },
-  { segment: "stats", icon: ChartBarIcon },
+export const TABS = [
+  { segment: "lists", title: "My Lists", icon: ListBulletIcon },
+  { segment: "movies", title: "My Movies", icon: FilmIcon },
+  { segment: "stats", title: "My Stats", icon: ChartBarIcon },
 ] as const;
 
 export const DashboardTabs = ({ basePath }: DashboardTabsProps) => {

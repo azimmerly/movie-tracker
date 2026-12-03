@@ -22,6 +22,7 @@ import { IMDB_MOVIE_URL } from "@/consts";
 import { formatDate } from "@/utils/formatDate";
 import { formatLanguage } from "@/utils/formatLanguage";
 import { formatRuntime } from "@/utils/formatRuntime";
+import { movieIdSchema } from "@/utils/validation/movie";
 import { MovieAvgRating } from "./MovieAvgRating";
 import { MovieUserActions } from "./MovieUserActions";
 
@@ -31,10 +32,16 @@ type MoviePageProps = {
 
 const MoviePage = async ({ params }: MoviePageProps) => {
   const { id } = await params;
+  const parsedId = movieIdSchema.safeParse(Number(id));
+
+  if (!parsedId.success) {
+    notFound();
+  }
+
   const [{ data: movie, success }, { data: userState }, session] =
     await Promise.all([
-      getMovie(Number(id)),
-      getMovieUserState(Number(id)),
+      getMovie(parsedId.data),
+      getMovieUserState(parsedId.data),
       getSession(),
     ]);
 

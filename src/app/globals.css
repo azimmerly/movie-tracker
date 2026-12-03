@@ -39,7 +39,18 @@
   }
 }
 
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
 @layer utilities {
+  .animate-fade-in-delayed {
+    opacity: 0;
+    animation: fade-in 0.2s ease-out 0.2s forwards;
+  }
+
   .animate-pop-in {
     animation: pop-in 0.4s ease-out both;
   }

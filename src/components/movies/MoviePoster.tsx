@@ -36,7 +36,7 @@ const IMAGE_CONFIG = {
   fill: {
     width: 342,
     height: 513,
-    wrapperClass: "block aspect-2/3 w-full rounded-lg",
+    wrapperClass: "block aspect-2/3 w-full rounded-xl",
     sizes: "(min-width: 1024px) 240px, (min-width: 640px) 25vw, 50vw",
   },
 } as const;

@@ -21,7 +21,11 @@ export const addListSchema = z.object({
 
 export const updateListSchema = z.object({
   id: z.uuid(),
-  title: titleSchema.optional(),
+  title: titleSchema,
   description: descriptionSchema,
-  private: z.boolean().optional(),
+});
+
+export const updateListVisibilitySchema = z.object({
+  id: z.uuid(),
+  private: z.boolean(),
 });

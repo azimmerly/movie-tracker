@@ -14,11 +14,17 @@ import {
   or,
   sql,
 } from "drizzle-orm";
+import { after } from "next/server";
 
 import { getSession } from "@/actions/auth";
+import { CACHE_ONE_DAY } from "@/consts";
 import { db } from "@/lib/db";
 import { listMovie, movie, movieList, userMovie } from "@/lib/db/schema";
-import { browseMovieDb, fetchMovieDbMovie, searchMovieDb } from "@/lib/movieDb";
+import {
+  browseMovieDbMovies,
+  fetchMovieDbMovie,
+  searchMovieDbMovies,
+} from "@/lib/movieDb";
 import type {
   AddMovieData,
   AddUserMovieData,
@@ -71,6 +77,15 @@ const getUserMoviesOrderBy = (sort?: string) => {
   }
 };
 
+const refreshMovie = async (id: Movie["id"]) => {
+  try {
+    const fetchedMovieData = await fetchMovieDbMovie(id);
+    await db.update(movie).set(fetchedMovieData).where(eq(movie.id, id));
+  } catch (e) {
+    logError("movie/refreshMovie", e);
+  }
+};
+
 export const searchMovies = async (data: MovieSearchData) => {
   const session = await getSession();
   if (!session) {
@@ -79,7 +94,7 @@ export const searchMovies = async (data: MovieSearchData) => {
 
   try {
     const { title } = movieSearchSchema.parse(data);
-    const movies = await searchMovieDb(title);
+    const movies = await searchMovieDbMovies(title);
 
     const addedRows = await db
       .select({ movieId: userMovie.movieId })
@@ -125,7 +140,7 @@ export const searchMoviesForList = async (
         ),
         columns: { id: true },
       }),
-      searchMovieDb(title),
+      searchMovieDbMovies(title),
     ]);
 
     if (!ownedList) {
@@ -163,7 +178,7 @@ export const browseMovies = async (
   try {
     const query = search?.trim();
     const genreId = getGenreId(genre);
-    const data = await browseMovieDb(page, query, genreId);
+    const data = await browseMovieDbMovies(page, query, genreId);
 
     return {
       success: true,
@@ -339,7 +354,7 @@ export const deleteUserMovie = async (data: DeleteUserMovieData) => {
           and(
             eq(listMovie.movieId, movieId),
             exists(
-              db
+              tx
                 .select({ id: movieList.id })
                 .from(movieList)
                 .where(
@@ -405,7 +420,9 @@ export const updateMovie = async (data: UpdateMovieData) => {
 
 export const getMovie = async (id: Movie["id"]) => {
   try {
-    let movieData = await db.query.movie.findFirst({ where: eq(movie.id, id) });
+    const movieData = await db.query.movie.findFirst({
+      where: eq(movie.id, id),
+    });
 
     if (!movieData) {
       return { success: true, data: await fetchMovieDbMovie(id) };
@@ -413,18 +430,11 @@ export const getMovie = async (id: Movie["id"]) => {
 
     if (PENDING_STATUSES.has(movieData.status)) {
       const today = new Date().toISOString().split("T")[0];
+      const isStale =
+        Date.now() - movieData.updatedAt.getTime() > CACHE_ONE_DAY * 1000;
 
-      if (movieData.releaseDate <= today) {
-        const fetchedMovieData = await fetchMovieDbMovie(id);
-
-        if (fetchedMovieData) {
-          movieData = await db
-            .update(movie)
-            .set(fetchedMovieData)
-            .where(eq(movie.id, id))
-            .returning()
-            .then(([data]) => data);
-        }
+      if (movieData.releaseDate <= today && isStale) {
+        after(() => refreshMovie(id));
       }
     }
 
@@ -438,11 +448,13 @@ export const getMovie = async (id: Movie["id"]) => {
 export const getMovieAvgRating = async (id: Movie["id"]) => {
   try {
     const result = await db
-      .select({ avg: avg(userMovie.rating) })
+      .select({ avg: avg(userMovie.rating), count: count() })
       .from(userMovie)
       .where(and(eq(userMovie.movieId, id), gt(userMovie.rating, 0)))
-      .then(([row]) => row?.avg);
-    return result ? parseFloat(result) / 2 : null;
+      .then(([row]) => row);
+    return result?.avg
+      ? { avg: parseFloat(result.avg) / 2, count: result.count }
+      : null;
   } catch (e) {
     logError("movie/getMovieAvgRating", e);
     return null;

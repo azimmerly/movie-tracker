@@ -9,6 +9,7 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Typography } from "@/components/ui/Typography";
 import { BROWSE_MOVIES_MAX_RESULTS, BROWSE_MOVIES_PAGE_SIZE } from "@/consts";
+import { formatYear } from "@/utils/formatDate";
 import { getGenreId } from "@/utils/getGenreId";
 import { handleInvalidPage, parsePage } from "@/utils/pagination";
 
@@ -65,7 +66,7 @@ const Movies = async ({ searchParams }: MoviesProps) => {
           {movies.map((movie, index) => (
             <li
               key={movie.id}
-              className="isolate overflow-hidden rounded-lg transition duration-200 ease-out hover:shadow-xl motion-safe:hover:scale-103"
+              className="group relative overflow-hidden rounded-xl transition duration-200 ease-out hover:scale-102 hover:shadow-lg"
             >
               <MoviePoster
                 size="fill"
@@ -74,6 +75,14 @@ const Movies = async ({ searchParams }: MoviesProps) => {
                 href={`/movie/${movie.id}`}
                 priority={index < 10}
               />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-mist-950/85 via-mist-950/50 to-transparent p-3 pt-12 text-white opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
+                <p className="line-clamp-2 text-sm leading-tight font-semibold">
+                  {movie.title}
+                </p>
+                <p className="mt-0.5 text-xs text-white/70">
+                  {formatYear(movie.releaseDate)}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
@@ -85,7 +94,7 @@ const Movies = async ({ searchParams }: MoviesProps) => {
         currentPage={currentPage}
         pageSize={BROWSE_MOVIES_PAGE_SIZE}
         itemLabel="movies"
-        showSummary={!!search}
+        showSummary={false}
       />
     </div>
   );
