@@ -3,13 +3,13 @@ import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import type { Route } from "next";
 import { notFound } from "next/navigation";
 
-import { getSession } from "@/actions/auth";
-import { getMovieListById } from "@/actions/list";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { Avatar } from "@/components/ui/Avatar";
 import { Typography } from "@/components/ui/Typography";
 import { MOVIES_PAGE_SIZE } from "@/consts";
+import { getSession } from "@/data/auth";
+import { getMovieListById } from "@/data/list";
 import { formatDate } from "@/utils/formatDate";
 import { formatUserId } from "@/utils/formatUserId";
 import { getOffset, handleInvalidPage, parsePage } from "@/utils/pagination";

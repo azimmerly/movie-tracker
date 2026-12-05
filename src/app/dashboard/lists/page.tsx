@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-import { getSession } from "@/actions/auth";
 import { ListsTabContent } from "@/components/lists/ListsTabContent";
+import { getSession } from "@/data/auth";
 import { parsePage } from "@/utils/pagination";
 
 type MyListsProps = {

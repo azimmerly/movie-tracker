@@ -1,8 +1,6 @@
-"use server";
-
 import { and, avg, count, desc, eq, gt, sql } from "drizzle-orm";
 
-import { getSession } from "@/actions/auth";
+import { getSession } from "@/data/auth";
 import { db } from "@/lib/db";
 import { account, movie, movieList, user, userMovie } from "@/lib/db/schema";
 import { logError } from "@/utils/logError";

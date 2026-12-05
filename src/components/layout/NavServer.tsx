@@ -1,5 +1,5 @@
-import { getSession } from "@/actions/auth";
 import { NavClient } from "@/components/layout/NavClient";
+import { getSession } from "@/data/auth";
 
 export const NavServer = async () => {
   const session = await getSession();

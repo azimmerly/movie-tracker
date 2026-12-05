@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 
-import { browseMovies } from "@/actions/movie";
 import { ActiveFilter } from "@/components/ActiveFilter";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { MoviePoster } from "@/components/movies/MoviePoster";
@@ -9,6 +8,7 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Typography } from "@/components/ui/Typography";
 import { BROWSE_MOVIES_MAX_RESULTS, BROWSE_MOVIES_PAGE_SIZE } from "@/consts";
+import { browseMovies } from "@/data/movie";
 import { formatYear } from "@/utils/formatDate";
 import { getGenreId } from "@/utils/getGenreId";
 import { handleInvalidPage, parsePage } from "@/utils/pagination";

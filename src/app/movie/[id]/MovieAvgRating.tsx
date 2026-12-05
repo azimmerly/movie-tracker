@@ -1,9 +1,9 @@
 import { StarIcon } from "@heroicons/react/16/solid";
 import { twMerge } from "tailwind-merge";
 
-import { getMovieAvgRating } from "@/actions/movie";
 import { Typography } from "@/components/ui/Typography";
 import { MAX_STARS } from "@/consts";
+import { getMovieAvgRating } from "@/data/movie";
 import type { Movie } from "@/types";
 
 type MovieAvgRatingProps = {

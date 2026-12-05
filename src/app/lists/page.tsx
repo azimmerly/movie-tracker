@@ -1,5 +1,3 @@
-import { getSession } from "@/actions/auth";
-import { getAllMovieLists } from "@/actions/list";
 import { ActiveFilter } from "@/components/ActiveFilter";
 import { AuthPrompt } from "@/components/AuthPrompt";
 import { ErrorMessage } from "@/components/ErrorMessage";
@@ -11,6 +9,8 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Typography } from "@/components/ui/Typography";
 import { LISTS_PAGE_SIZE } from "@/consts";
+import { getSession } from "@/data/auth";
+import { getAllMovieLists } from "@/data/list";
 import { getOffset, handleInvalidPage, parsePage } from "@/utils/pagination";
 
 type ListsPageProps = {

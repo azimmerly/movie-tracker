@@ -8,8 +8,6 @@ import { ClockIcon } from "@heroicons/react/24/outline";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { getSession } from "@/actions/auth";
-import { getMovie, getMovieUserState } from "@/actions/movie";
 import { AuthPrompt } from "@/components/AuthPrompt";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { GenreChip } from "@/components/movies/GenreChip";
@@ -19,6 +17,8 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Typography } from "@/components/ui/Typography";
 import { IMDB_MOVIE_URL } from "@/consts";
+import { getSession } from "@/data/auth";
+import { getMovie, getMovieUserState } from "@/data/movie";
 import { formatDate } from "@/utils/formatDate";
 import { formatLanguage } from "@/utils/formatLanguage";
 import { formatRuntime } from "@/utils/formatRuntime";

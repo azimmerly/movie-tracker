@@ -1,11 +1,11 @@
 import { CalendarDaysIcon, KeyIcon } from "@heroicons/react/16/solid";
 import { redirect } from "next/navigation";
 
-import { getSession } from "@/actions/auth";
-import { getUserProvider } from "@/actions/user";
 import { Avatar } from "@/components/ui/Avatar";
 import { Card } from "@/components/ui/Card";
 import { Typography } from "@/components/ui/Typography";
+import { getSession } from "@/data/auth";
+import { getUserProvider } from "@/data/user";
 import { formatDate } from "@/utils/formatDate";
 import { formatUserId } from "@/utils/formatUserId";
 import { DeleteAccountButton } from "./DeleteAccountButton";

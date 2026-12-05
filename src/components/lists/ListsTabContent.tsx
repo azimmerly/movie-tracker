@@ -1,6 +1,5 @@
 import { Squares2X2Icon } from "@heroicons/react/16/solid";
 
-import { getUserMovieLists } from "@/actions/list";
 import { ActiveFilter } from "@/components/ActiveFilter";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { AddListDialog } from "@/components/lists/AddListDialog";
@@ -11,6 +10,7 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Typography } from "@/components/ui/Typography";
 import { LISTS_PAGE_SIZE } from "@/consts";
+import { getUserMovieLists } from "@/data/list";
 import { getOffset, handleInvalidPage } from "@/utils/pagination";
 
 type ListsTabContentProps = {

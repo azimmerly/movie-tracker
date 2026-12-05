@@ -1,6 +1,5 @@
 import { Squares2X2Icon } from "@heroicons/react/16/solid";
 
-import { getUserMovies } from "@/actions/movie";
 import { ActiveFilter } from "@/components/ActiveFilter";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { AddMovieDialog } from "@/components/movies/AddMovieDialog";
@@ -11,6 +10,7 @@ import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
 import { Typography } from "@/components/ui/Typography";
 import { MOVIES_PAGE_SIZE } from "@/consts";
+import { getUserMovies } from "@/data/movie";
 import { getOffset, handleInvalidPage } from "@/utils/pagination";
 
 type MoviesTabContentProps = {

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
-import { getSession } from "@/actions/auth";
 import { StatsTabContent } from "@/components/dashboard/StatsTabContent";
+import { getSession } from "@/data/auth";
 
 const MyStats = async () => {
   const session = await getSession();

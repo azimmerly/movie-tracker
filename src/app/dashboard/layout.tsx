@@ -1,11 +1,11 @@
 import { redirect } from "next/navigation";
 
-import { getSession } from "@/actions/auth";
-import { getUserStats } from "@/actions/user";
 import { DashboardStats } from "@/components/dashboard/DashboardStats";
 import { DashboardTabs } from "@/components/dashboard/DashboardTabs";
 import { DashboardTitle } from "@/components/dashboard/DashboardTitle";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { getSession } from "@/data/auth";
+import { getUserStats } from "@/data/user";
 
 const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
   const session = await getSession();

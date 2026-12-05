@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
 
-import { getSession } from "@/actions/auth";
 import logoImage from "@/assets/logo.png";
 import { Typography } from "@/components/ui/Typography";
 import { APP_NAME } from "@/consts";
+import { getSession } from "@/data/auth";
 import { SignInForm } from "./SignInForm";
 
 const SignIn = async () => {

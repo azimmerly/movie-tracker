@@ -1,12 +1,12 @@
 import { StarIcon } from "@heroicons/react/16/solid";
 import { InformationCircleIcon } from "@heroicons/react/20/solid";
 
-import { getUserMovieStats } from "@/actions/user";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { StatBarList } from "@/components/dashboard/StatBarList";
 import { Card } from "@/components/ui/Card";
 import { Typography } from "@/components/ui/Typography";
 import { MAX_STARS } from "@/consts";
+import { getUserMovieStats } from "@/data/user";
 
 const EmptyState = ({ message }: { message: string }) => (
   <Typography.Small muted className="mt-2 flex items-center gap-1.25">
