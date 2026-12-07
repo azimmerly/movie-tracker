@@ -22,7 +22,7 @@ import {
 import type { User } from "better-auth";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { NavLogo } from "@/components/layout/NavLogo";
@@ -43,18 +43,21 @@ const navLinks = [
     label: "Lists",
     icon: ListBulletIcon,
     isActive: (path: string) => path === "/lists",
+    divided: false,
   },
   {
     href: "/movies",
     label: "Movies",
     icon: FilmIcon,
     isActive: (path: string) => path === "/movies",
+    divided: false,
   },
   {
     href: "/dashboard/lists",
     label: "Dashboard",
     icon: HomeIcon,
     isActive: (path: string) => path.startsWith("/dashboard"),
+    divided: true,
   },
 ] as const;
 
@@ -92,22 +95,29 @@ export const NavClient = ({ user }: NavClientProps) => {
         <div className="flex items-center gap-12">
           <NavLogo />
           <div className="hidden gap-1.5 lg:flex">
-            {navLinks.map(({ label, href, icon: Icon, isActive }) => {
+            {navLinks.map(({ label, href, icon: Icon, isActive, divided }) => {
               const active = isActive(pathname);
               return (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={active ? "page" : undefined}
-                  className={twMerge(
-                    "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold hover:bg-mist-200/60 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-hidden dark:hover:bg-mist-800/70",
-                    active &&
-                      "pointer-events-none bg-mist-200/60 dark:bg-mist-800/70",
+                <Fragment key={href}>
+                  {divided && (
+                    <span
+                      aria-hidden="true"
+                      className="mx-1.5 my-2.5 w-px bg-mist-300 dark:bg-mist-700"
+                    />
                   )}
-                >
-                  <Icon className="size-4 text-blue-600/70 dark:text-blue-500/70" />
-                  {label}
-                </Link>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={twMerge(
+                      "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold hover:bg-mist-200/60 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-hidden dark:hover:bg-mist-800/70",
+                      active &&
+                        "pointer-events-none bg-mist-200/60 dark:bg-mist-800/70",
+                    )}
+                  >
+                    <Icon className="size-4 text-blue-600/70 dark:text-blue-500/70" />
+                    {label}
+                  </Link>
+                </Fragment>
               );
             })}
           </div>
