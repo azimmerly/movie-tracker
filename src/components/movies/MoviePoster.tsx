@@ -49,7 +49,10 @@ export const MoviePoster = ({
   priority,
 }: MoviePosterProps) => {
   const { width, height, wrapperClass, sizes } = IMAGE_CONFIG[size];
-  const className = twMerge("relative shrink-0 overflow-hidden", wrapperClass);
+  const className = twMerge(
+    "relative shrink-0 overflow-hidden shadow-xs",
+    wrapperClass,
+  );
 
   const content = (
     <>
@@ -60,7 +63,7 @@ export const MoviePoster = ({
         height={height}
         sizes={sizes}
         src={getMovieImage(posterPath, size)}
-        className="relative h-full w-full rounded-[inherit] shadow-xs"
+        className="relative h-full w-full rounded-[inherit]"
         priority={priority}
         unoptimized
         draggable={false}

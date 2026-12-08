@@ -28,13 +28,15 @@ export const MovieRow = ({
 }: MovieRowProps) => (
   <li className="flex justify-between py-4">
     <div className="flex gap-4">
-      <MoviePoster
-        size="md"
-        alt={movie.title}
-        posterPath={movie.posterPath}
-        href={`/movie/${movie.id}`}
-        priority={priority}
-      />
+      <div className="poster-tilt flex shrink-0 self-start">
+        <MoviePoster
+          size="md"
+          alt={movie.title}
+          posterPath={movie.posterPath}
+          href={`/movie/${movie.id}`}
+          priority={priority}
+        />
+      </div>
       <div>
         <span className="flex flex-wrap gap-x-3 gap-y-0.5">
           <Link href={`/movie/${movie.id}`}>
