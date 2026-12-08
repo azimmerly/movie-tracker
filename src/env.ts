@@ -5,8 +5,8 @@ const envSchema = z.object({
   BETTER_AUTH_BASE_URL: z.url(),
   GITHUB_CLIENT_ID: z.string(),
   GITHUB_CLIENT_SECRET: z.string(),
-  DATABASE_URL: z.url().startsWith("postgresql://"),
   MOVIEDB_API_KEY: z.string(),
+  DATABASE_URL: z.url().startsWith("postgresql://"),
   NODE_ENV: z.enum(["development", "production", "test"]),
 });
 
