@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { updateMovieList } from "@/actions/list";
+import { updateMovieListAction } from "@/actions/list";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { InputField } from "@/components/ui/InputField";
@@ -39,7 +39,7 @@ export const UpdateListDialog = ({
       return;
     }
     onClose();
-    const res = await updateMovieList(formData);
+    const res = await updateMovieListAction(formData);
     if (res.success) {
       toast.success("List updated");
       router.refresh();

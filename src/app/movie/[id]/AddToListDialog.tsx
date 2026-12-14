@@ -10,7 +10,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 
-import { addMovie } from "@/actions/movie";
+import { addMovieAction } from "@/actions/movie";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Dialog } from "@/components/ui/Dialog";
@@ -31,7 +31,7 @@ export const AddToListDialog = ({ movie, lists }: AddToListDialogProps) => {
 
   const handleAddToList = async (listId: MovieList["id"]) => {
     setAddedIds((prev) => new Set(prev).add(listId));
-    const res = await addMovie({ listId, movieId: movie.id });
+    const res = await addMovieAction({ listId, movieId: movie.id });
     if (res.success) {
       toast.success("Movie added");
       router.refresh();

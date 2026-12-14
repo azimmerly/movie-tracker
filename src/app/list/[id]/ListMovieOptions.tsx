@@ -4,7 +4,7 @@ import { InformationCircleIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { deleteMovie } from "@/actions/movie";
+import { deleteMovieAction } from "@/actions/movie";
 import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import type { Movie, MovieList } from "@/types";
 
@@ -32,7 +32,7 @@ export const ListMovieOptions = ({
       label: "Remove movie",
       icon: TrashIcon,
       onClick: async () => {
-        const res = await deleteMovie({ movieId, listId });
+        const res = await deleteMovieAction({ movieId, listId });
         if (res.success) {
           toast.success("Movie removed");
           router.refresh();

@@ -5,7 +5,7 @@ import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { deleteMovieList } from "@/actions/list";
+import { deleteMovieListAction } from "@/actions/list";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import type { MovieList } from "@/types";
@@ -24,7 +24,7 @@ export const DeleteListDialog = ({
 
   const handleDeleteList = async () => {
     onClose();
-    const res = await deleteMovieList(id);
+    const res = await deleteMovieListAction(id);
     if (res.success) {
       toast.success("List deleted");
       router.push("/dashboard/lists");

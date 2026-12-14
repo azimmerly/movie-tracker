@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { addMovieList } from "@/actions/list";
+import { addMovieListAction } from "@/actions/list";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Dialog } from "@/components/ui/Dialog";
@@ -27,7 +27,7 @@ export const AddListDialog = () => {
     });
 
   const handleAddList = async (formData: AddListData) => {
-    const res = await addMovieList(formData);
+    const res = await addMovieListAction(formData);
     setIsDialogOpen(false);
     if (res.success) {
       toast.success("List created");

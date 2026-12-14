@@ -18,7 +18,7 @@ import {
   updateListVisibilitySchema,
 } from "@/utils/validation/list";
 
-export const addMovieList = async (data: AddListData) => {
+export const addMovieListAction = async (data: AddListData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -38,7 +38,7 @@ export const addMovieList = async (data: AddListData) => {
   }
 };
 
-export const updateMovieList = async (data: UpdateListData) => {
+export const updateMovieListAction = async (data: UpdateListData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -63,7 +63,7 @@ export const updateMovieList = async (data: UpdateListData) => {
   }
 };
 
-export const updateMovieListVisibility = async (
+export const updateMovieListVisibilityAction = async (
   data: UpdateListVisibilityData,
 ) => {
   const session = await getSession();
@@ -90,7 +90,7 @@ export const updateMovieListVisibility = async (
   }
 };
 
-export const deleteMovieList = async (id: MovieList["id"]) => {
+export const deleteMovieListAction = async (id: MovieList["id"]) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };

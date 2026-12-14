@@ -10,7 +10,7 @@ import { useForm, Watch } from "react-hook-form";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 
-import { updateMovie } from "@/actions/movie";
+import { updateMovieAction } from "@/actions/movie";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { MAX_STARS } from "@/consts";
 import type { Movie, UpdateMovieData, UserMovie } from "@/types";
@@ -50,7 +50,7 @@ export const MovieRatingControls = ({
     };
 
     try {
-      const res = await updateMovie(getValues());
+      const res = await updateMovieAction(getValues());
       if (res.success) {
         router.refresh();
       } else {

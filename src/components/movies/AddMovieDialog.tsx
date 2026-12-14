@@ -10,7 +10,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { searchMovies, searchMoviesForList } from "@/actions/movie";
+import { searchMoviesAction, searchMoviesForListAction } from "@/actions/movie";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { InputField } from "@/components/ui/InputField";
@@ -54,8 +54,8 @@ export const AddMovieDialog = ({ listId }: AddMovieDialogProps) => {
 
   const handleSearchMovie = async (formData: MovieSearchData) => {
     const res = listId
-      ? await searchMoviesForList(formData, listId)
-      : await searchMovies(formData);
+      ? await searchMoviesForListAction(formData, listId)
+      : await searchMoviesAction(formData);
     if (res.success && res.data) {
       reset();
       setMovies(res.data.movies);

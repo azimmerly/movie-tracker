@@ -40,7 +40,7 @@ const ensureMovie = async (id: Movie["id"]) => {
   await db.insert(movie).values(fetchedMovieData).onConflictDoNothing();
 };
 
-export const searchMovies = async (data: MovieSearchData) => {
+export const searchMoviesAction = async (data: MovieSearchData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -73,7 +73,7 @@ export const searchMovies = async (data: MovieSearchData) => {
   }
 };
 
-export const searchMoviesForList = async (
+export const searchMoviesForListAction = async (
   data: MovieSearchData,
   listId: MovieList["id"],
 ) => {
@@ -124,7 +124,7 @@ export const searchMoviesForList = async (
   }
 };
 
-export const addUserMovie = async (data: AddUserMovieData) => {
+export const addUserMovieAction = async (data: AddUserMovieData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -147,7 +147,7 @@ export const addUserMovie = async (data: AddUserMovieData) => {
   }
 };
 
-export const addMovie = async (data: AddMovieData) => {
+export const addMovieAction = async (data: AddMovieData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -195,7 +195,7 @@ export const addMovie = async (data: AddMovieData) => {
   }
 };
 
-export const deleteMovie = async (data: DeleteMovieData) => {
+export const deleteMovieAction = async (data: DeleteMovieData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -236,7 +236,7 @@ export const deleteMovie = async (data: DeleteMovieData) => {
   }
 };
 
-export const deleteUserMovie = async (data: DeleteUserMovieData) => {
+export const deleteUserMovieAction = async (data: DeleteUserMovieData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };
@@ -286,7 +286,7 @@ export const deleteUserMovie = async (data: DeleteUserMovieData) => {
   }
 };
 
-export const updateMovie = async (data: UpdateMovieData) => {
+export const updateMovieAction = async (data: UpdateMovieData) => {
   const session = await getSession();
   if (!session) {
     return { success: false, message: "Not authenticated" };

@@ -8,7 +8,7 @@ import {
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { addMovie, addUserMovie } from "@/actions/movie";
+import { addMovieAction, addUserMovieAction } from "@/actions/movie";
 import { MoviePoster } from "@/components/movies/MoviePoster";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -36,8 +36,8 @@ export const SearchResultRow = ({
   const handleAddMovie = async () => {
     onMovieAdded(movie.id);
     const res = listId
-      ? await addMovie({ listId, movieId: movie.id })
-      : await addUserMovie({ movieId: movie.id });
+      ? await addMovieAction({ listId, movieId: movie.id })
+      : await addUserMovieAction({ movieId: movie.id });
     if (res.success) {
       toast.success("Movie added");
       router.refresh();

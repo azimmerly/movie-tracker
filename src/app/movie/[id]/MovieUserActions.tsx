@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { addUserMovie } from "@/actions/movie";
+import { addUserMovieAction } from "@/actions/movie";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { AddToListDialog } from "./AddToListDialog";
@@ -24,7 +24,7 @@ export const MovieUserActions = ({
 
   const handleAddUserMovie = async () => {
     setBusy(true);
-    const res = await addUserMovie({ movieId: movie.id });
+    const res = await addUserMovieAction({ movieId: movie.id });
     if (res.success) {
       toast.success("Added to your movies");
       router.refresh();
