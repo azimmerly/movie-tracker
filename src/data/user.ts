@@ -1,3 +1,5 @@
+import "server-only";
+
 import { and, avg, count, desc, eq, gt, sql } from "drizzle-orm";
 
 import { getSession } from "@/data/auth";

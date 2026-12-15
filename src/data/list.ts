@@ -1,3 +1,5 @@
+import "server-only";
+
 import type { User } from "better-auth";
 import {
   and,
