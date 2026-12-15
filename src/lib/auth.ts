@@ -1,6 +1,6 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
-import { waitUntil } from "@vercel/functions";
 import { betterAuth } from "better-auth/minimal";
+import { after } from "next/server";
 
 import { APP_NAME } from "@/consts";
 import { env } from "@/env";
@@ -39,7 +39,7 @@ export const auth = betterAuth({
   },
   advanced: {
     backgroundTasks: {
-      handler: waitUntil,
+      handler: after,
     },
   },
 });
