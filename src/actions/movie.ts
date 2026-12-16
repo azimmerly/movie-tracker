@@ -1,6 +1,7 @@
 "use server";
 
 import { and, eq, exists, inArray } from "drizzle-orm";
+import { refresh } from "next/cache";
 
 import { getSession } from "@/data/auth";
 import { db } from "@/lib/db";
@@ -140,6 +141,7 @@ export const addUserMovieAction = async (data: AddUserMovieData) => {
       .values({ userId: session.user.id, movieId })
       .onConflictDoNothing();
 
+    refresh();
     return { success: true };
   } catch (e) {
     logError("movie/addUserMovie", e);
@@ -188,6 +190,7 @@ export const addMovieAction = async (data: AddMovieData) => {
       return inserted;
     });
 
+    refresh();
     return { success: true, data: newListMovie };
   } catch (e) {
     logError("movie/addMovie", e);
@@ -229,6 +232,7 @@ export const deleteMovieAction = async (data: DeleteMovieData) => {
       throw new Error("List movie not found or unauthorized");
     }
 
+    refresh();
     return { success: true, data: deletedListMovie };
   } catch (e) {
     logError("movie/deleteMovie", e);
@@ -279,6 +283,7 @@ export const deleteUserMovieAction = async (data: DeleteUserMovieData) => {
       }
     });
 
+    refresh();
     return { success: true };
   } catch (e) {
     logError("movie/deleteUserMovie", e);
@@ -308,6 +313,7 @@ export const updateMovieAction = async (data: UpdateMovieData) => {
       throw new Error("Failed to update movie");
     }
 
+    refresh();
     return { success: true, data: updatedUserMovie };
   } catch (e) {
     logError("movie/updateMovie", e);

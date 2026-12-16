@@ -5,7 +5,6 @@ import {
   CheckCircleIcon,
   PlusCircleIcon,
 } from "@heroicons/react/16/solid";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { addMovieAction, addUserMovieAction } from "@/actions/movie";
@@ -31,8 +30,6 @@ export const SearchResultRow = ({
   onMovieAdded,
   onMovieAddFailed,
 }: SearchResultRowProps) => {
-  const router = useRouter();
-
   const handleAddMovie = async () => {
     onMovieAdded(movie.id);
     const res = listId
@@ -40,7 +37,6 @@ export const SearchResultRow = ({
       : await addUserMovieAction({ movieId: movie.id });
     if (res.success) {
       toast.success("Movie added");
-      router.refresh();
     } else {
       onMovieAddFailed(movie.id);
       toast.error(res.message);

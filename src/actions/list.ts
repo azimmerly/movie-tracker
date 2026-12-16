@@ -1,6 +1,7 @@
 "use server";
 
 import { and, eq } from "drizzle-orm";
+import { refresh } from "next/cache";
 
 import { getSession } from "@/data/auth";
 import { db } from "@/lib/db";
@@ -56,6 +57,7 @@ export const updateMovieListAction = async (data: UpdateListData) => {
       throw new Error("Movie list not found or unauthorized");
     }
 
+    refresh();
     return { success: true, data: updatedList };
   } catch (e) {
     logError("list/updateMovieList", e);
@@ -83,6 +85,7 @@ export const updateMovieListVisibilityAction = async (
       throw new Error("Movie list not found or unauthorized");
     }
 
+    refresh();
     return { success: true, data: updatedList };
   } catch (e) {
     logError("list/updateMovieListVisibility", e);

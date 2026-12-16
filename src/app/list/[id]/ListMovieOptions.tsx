@@ -35,7 +35,6 @@ export const ListMovieOptions = ({
         const res = await deleteMovieAction({ movieId, listId });
         if (res.success) {
           toast.success("Movie removed");
-          router.refresh();
         } else {
           toast.error(res.message);
         }

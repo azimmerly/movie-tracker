@@ -1,7 +1,6 @@
 "use client";
 
 import { CheckCircleIcon, PlusCircleIcon } from "@heroicons/react/16/solid";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -19,7 +18,6 @@ export const MovieUserActions = ({
   inLibrary,
   lists,
 }: MovieUserActionsProps) => {
-  const router = useRouter();
   const [busy, setBusy] = useState(false);
 
   const handleAddUserMovie = async () => {
@@ -27,7 +25,6 @@ export const MovieUserActions = ({
     const res = await addUserMovieAction({ movieId: movie.id });
     if (res.success) {
       toast.success("Added to your movies");
-      router.refresh();
     } else {
       toast.error(res.message);
     }

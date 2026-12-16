@@ -5,7 +5,6 @@ import {
   ListBulletIcon,
   PlusCircleIcon,
 } from "@heroicons/react/16/solid";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
@@ -23,7 +22,6 @@ type AddToListDialogProps = {
 };
 
 export const AddToListDialog = ({ movie, lists }: AddToListDialogProps) => {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [addedIds, setAddedIds] = useState<Set<MovieList["id"]>>(
     () => new Set(lists.filter(({ added }) => added).map(({ id }) => id)),
@@ -34,7 +32,6 @@ export const AddToListDialog = ({ movie, lists }: AddToListDialogProps) => {
     const res = await addMovieAction({ listId, movieId: movie.id });
     if (res.success) {
       toast.success("Movie added");
-      router.refresh();
     } else {
       setAddedIds((prev) => {
         const next = new Set(prev);

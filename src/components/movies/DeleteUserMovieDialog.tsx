@@ -2,7 +2,6 @@
 
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { deleteUserMovieAction } from "@/actions/movie";
@@ -23,14 +22,11 @@ export const DeleteUserMovieDialog = ({
   movieId,
   listCount,
 }: DeleteMovieDialogProps) => {
-  const router = useRouter();
-
   const handleDelete = async () => {
     onClose();
     const res = await deleteUserMovieAction({ movieId });
     if (res.success) {
       toast.success("Movie removed");
-      router.refresh();
     } else {
       toast.error(res.message);
     }

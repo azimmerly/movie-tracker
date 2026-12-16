@@ -4,7 +4,6 @@ import { Checkbox, Field, Fieldset } from "@headlessui/react";
 import { StarIcon } from "@heroicons/react/16/solid";
 import { HeartIcon } from "@heroicons/react/20/solid";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm, Watch } from "react-hook-form";
 import { toast } from "sonner";
@@ -27,7 +26,6 @@ export const MovieRatingControls = ({
   rating,
   favorite,
 }: MovieRatingControlsProps) => {
-  const router = useRouter();
   const [starTick, setStarTick] = useState(0);
   const { control, formState, setValue, getValues } = useForm<UpdateMovieData>({
     defaultValues: { favorite, rating, movieId },
@@ -51,9 +49,7 @@ export const MovieRatingControls = ({
 
     try {
       const res = await updateMovieAction(getValues());
-      if (res.success) {
-        router.refresh();
-      } else {
+      if (!res.success) {
         revertUpdate();
         toast.error(res.message);
       }
