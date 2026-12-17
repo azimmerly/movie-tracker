@@ -75,6 +75,7 @@ export const MoviePoster = ({
     return (
       <Link href={href as Route} className={className}>
         {content}
+        <span className="poster-shimmer" aria-hidden />
       </Link>
     );
   }

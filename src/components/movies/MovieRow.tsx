@@ -28,7 +28,7 @@ export const MovieRow = ({
 }: MovieRowProps) => (
   <li className="flex justify-between py-4">
     <div className="flex gap-4">
-      <div className="poster-tilt flex shrink-0 self-start">
+      <div className="flex shrink-0 self-start rounded-md transition ease-out hover:-translate-y-0.5 hover:scale-103 hover:shadow-md has-focus-visible:-translate-y-0.5 has-focus-visible:scale-103 has-focus-visible:shadow-md">
         <MoviePoster
           size="md"
           alt={movie.title}
