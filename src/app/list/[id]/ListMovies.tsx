@@ -52,7 +52,7 @@ export const ListMovies = ({
               owner={owner}
               rating={rating}
               favorite={favorite}
-              priority={index < 5}
+              preload={index < 5}
               options={
                 <ListMovieOptions
                   owner={owner}

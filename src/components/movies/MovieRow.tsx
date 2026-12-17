@@ -13,7 +13,7 @@ type MovieRowProps = {
   movie: Movie;
   owner: boolean;
   options: React.ReactNode;
-  priority?: boolean;
+  preload?: boolean;
   children?: React.ReactNode;
 } & Pick<UserMovie, "rating" | "favorite">;
 
@@ -23,7 +23,7 @@ export const MovieRow = ({
   rating,
   favorite,
   options,
-  priority,
+  preload,
   children,
 }: MovieRowProps) => (
   <li className="flex justify-between py-4">
@@ -34,7 +34,7 @@ export const MovieRow = ({
           alt={movie.title}
           posterPath={movie.posterPath}
           href={`/movie/${movie.id}`}
-          priority={priority}
+          preload={preload}
         />
       </div>
       <div>

@@ -11,7 +11,7 @@ type MoviePosterProps = {
   href?: string;
   posterPath: string;
   size: MovieImageSize;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 const IMAGE_CONFIG = {
@@ -46,7 +46,7 @@ export const MoviePoster = ({
   alt,
   size,
   href,
-  priority,
+  preload,
 }: MoviePosterProps) => {
   const { width, height, wrapperClass, sizes } = IMAGE_CONFIG[size];
   const className = twMerge(
@@ -64,7 +64,7 @@ export const MoviePoster = ({
         sizes={sizes}
         src={getMovieImage(posterPath, size)}
         className="relative h-full w-full rounded-[inherit] object-cover"
-        priority={priority}
+        preload={preload}
         unoptimized
         draggable={false}
       />

@@ -25,7 +25,7 @@ export const UserMovieRows = ({ movies, owner }: UserMovieRowsProps) => {
           owner={owner}
           rating={rating}
           favorite={favorite}
-          priority={index < 5}
+          preload={index < 5}
           options={
             <UserMovieOptions
               movieId={movie.id}

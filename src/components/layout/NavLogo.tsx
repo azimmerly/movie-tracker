@@ -22,7 +22,7 @@ export const NavLogo = ({ className, onClick }: NavLogoProps) => (
     )}
   >
     <Image
-      priority
+      preload
       draggable={false}
       src={logoImage}
       alt={APP_NAME}

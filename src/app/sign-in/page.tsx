@@ -18,7 +18,7 @@ const SignIn = async () => {
     <div className="flex flex-1 flex-col justify-center gap-8 px-3">
       <div>
         <Image
-          priority
+          preload
           draggable={false}
           src={logoImage}
           alt={APP_NAME}

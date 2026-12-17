@@ -73,7 +73,7 @@ const Movies = async ({ searchParams }: MoviesProps) => {
                 alt={movie.title}
                 posterPath={movie.posterPath}
                 href={`/movie/${movie.id}`}
-                priority={index < 10}
+                preload={index < 10}
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-mist-950/85 via-mist-950/50 to-transparent p-3 pt-12 text-white opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
                 <p className="line-clamp-2 text-sm leading-tight font-semibold">

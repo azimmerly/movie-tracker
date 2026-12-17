@@ -60,7 +60,7 @@ const MoviePage = async ({ params }: MoviePageProps) => {
           size="lg"
           alt={movie.title}
           posterPath={movie.posterPath}
-          priority
+          preload
         />
         {userState ? (
           <MovieUserActions
