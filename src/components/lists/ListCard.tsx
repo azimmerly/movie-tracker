@@ -27,8 +27,8 @@ export const ListCard = ({
     tabIndex={0}
     className="group block rounded-lg drop-shadow-sm transition ease-out will-change-transform backface-hidden hover:-translate-y-px hover:scale-[1.005] hover:drop-shadow-md focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-hidden"
   >
-    <div className="ticket-outline">
-      <div className="ticket-notches overflow-hidden rounded-lg bg-white dark:bg-mist-900">
+    <div className="ticket rounded-lg bg-white dark:bg-mist-800">
+      <div className="overflow-hidden rounded-lg bg-white ring-1 ring-transparent ring-inset dark:bg-mist-900 dark:ring-mist-800">
         <div className="flex items-center justify-between gap-6 px-7 pt-5 pb-4">
           <div className="flex min-w-0 flex-col gap-1.5">
             <Typography.Large className="truncate leading-5 font-bold">
@@ -42,7 +42,7 @@ export const ListCard = ({
           </div>
           <PosterStack paths={posterPaths} />
         </div>
-        <div className="mx-5 border-t-2 border-dashed border-mist-200 dark:border-mist-800" />
+        <div className="mx-5 border-t-2 border-dashed border-mist-200/70 dark:border-mist-800" />
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-7 pt-3 pb-4 sm:flex sm:gap-4">
           <Typography.Tiny
             muted
