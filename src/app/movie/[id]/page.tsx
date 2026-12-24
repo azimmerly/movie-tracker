@@ -61,6 +61,7 @@ const MoviePage = async ({ params }: MoviePageProps) => {
           alt={movie.title}
           posterPath={movie.posterPath}
           preload
+          glow
         />
         {userState ? (
           <MovieUserActions

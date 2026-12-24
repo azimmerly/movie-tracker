@@ -12,6 +12,7 @@ type MoviePosterProps = {
   posterPath: string;
   size: MovieImageSize;
   preload?: boolean;
+  glow?: boolean;
 };
 
 const IMAGE_CONFIG = {
@@ -47,8 +48,10 @@ export const MoviePoster = ({
   size,
   href,
   preload,
+  glow,
 }: MoviePosterProps) => {
   const { width, height, wrapperClass, sizes } = IMAGE_CONFIG[size];
+  const src = getMovieImage(posterPath, size);
   const className = twMerge(
     "relative shrink-0 overflow-hidden shadow-xs",
     wrapperClass,
@@ -62,7 +65,7 @@ export const MoviePoster = ({
         width={width}
         height={height}
         sizes={sizes}
-        src={getMovieImage(posterPath, size)}
+        src={src}
         className="relative h-full w-full rounded-[inherit] object-cover"
         preload={preload}
         unoptimized
@@ -80,5 +83,25 @@ export const MoviePoster = ({
     );
   }
 
-  return <div className={className}>{content}</div>;
+  const poster = <div className={className}>{content}</div>;
+
+  if (glow) {
+    return (
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-0 -z-10 scale-x-120 scale-y-108 overflow-hidden opacity-25 blur-3xl brightness-150 saturate-220 dark:brightness-110">
+          <Image
+            fill
+            unoptimized
+            alt=""
+            loading="eager"
+            src={src}
+            className="scale-125 object-cover"
+          />
+        </div>
+        {poster}
+      </div>
+    );
+  }
+
+  return poster;
 };
