@@ -32,6 +32,7 @@ export const addMovieListAction = async (data: AddListData) => {
       .values({ ...validated, userId: session.user.id })
       .returning({ id: movieList.id });
 
+    refresh();
     return { success: true, data: newList };
   } catch (e) {
     logError("list/addMovieList", e);
