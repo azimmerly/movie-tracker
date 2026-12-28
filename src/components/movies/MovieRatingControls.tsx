@@ -1,24 +1,23 @@
 "use client";
 
-import { Checkbox, Field, Fieldset } from "@headlessui/react";
+import { Checkbox } from "@headlessui/react";
 import { StarIcon } from "@heroicons/react/16/solid";
 import { HeartIcon } from "@heroicons/react/20/solid";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
-import { useForm, Watch } from "react-hook-form";
+import { startTransition, useOptimistic, useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 
 import { updateMovieAction } from "@/actions/movie";
-import { Tooltip } from "@/components/ui/Tooltip";
+import { Popover } from "@/components/ui/Popover";
 import { MAX_STARS } from "@/consts";
-import type { Movie, UpdateMovieData, UserMovie } from "@/types";
-import { updateMovieSchema } from "@/utils/validation/movie";
+import type { Movie, UserMovie } from "@/types";
+
+type MovieRating = Pick<UserMovie, "rating" | "favorite">;
 
 type MovieRatingControlsProps = {
   owner: boolean;
   movieId: Movie["id"];
-} & Pick<UserMovie, "rating" | "favorite">;
+} & MovieRating;
 
 export const MovieRatingControls = ({
   owner,
@@ -26,37 +25,28 @@ export const MovieRatingControls = ({
   rating,
   favorite,
 }: MovieRatingControlsProps) => {
-  const [starTick, setStarTick] = useState(0);
-  const { control, formState, setValue, getValues } = useForm<UpdateMovieData>({
-    defaultValues: { favorite, rating, movieId },
-    resolver: zodResolver(updateMovieSchema),
-  });
+  const [starClicks, setStarClicks] = useState(0);
+  const [optimistic, setOptimistic] = useOptimistic(
+    { rating, favorite },
+    (current, change: Partial<MovieRating>) => ({ ...current, ...change }),
+  );
 
-  const handleUpdate = async (
-    field: "rating" | "favorite",
-    value: UserMovie["rating"] | UserMovie["favorite"],
-  ) => {
-    if (!owner || formState.isSubmitting) {
-      return;
-    }
-
-    const prevValue = getValues(field);
-    setValue(field, value, { shouldDirty: true, shouldValidate: false });
-
-    const revertUpdate = () => {
-      setValue(field, prevValue, { shouldDirty: false, shouldValidate: false });
-    };
-
-    try {
-      const res = await updateMovieAction(getValues());
-      if (!res.success) {
-        revertUpdate();
-        toast.error(res.message);
+  const handleUpdate = (change: Partial<MovieRating>) => {
+    startTransition(async () => {
+      setOptimistic(change);
+      try {
+        const res = await updateMovieAction({
+          movieId,
+          ...optimistic,
+          ...change,
+        });
+        if (!res.success) {
+          toast.error(res.message);
+        }
+      } catch {
+        toast.error("Something went wrong");
       }
-    } catch {
-      revertUpdate();
-      toast.error("Something went wrong");
-    }
+    });
   };
 
   const renderStars = (rating: UserMovie["rating"]) => {
@@ -68,54 +58,45 @@ export const MovieRatingControls = ({
       const isFilled = isFull || isHalf;
 
       return (
-        <span
-          key={isFilled ? `${index}-${starTick}` : `${index}-stable`}
-          className={twMerge("relative size-5.5", isFilled && "animate-pop-in")}
-        >
-          <StarIcon className="size-5.5 fill-mist-200 dark:fill-mist-700" />
-          {(isFull || isHalf) && (
-            <StarIcon
-              className={twMerge(
-                "absolute inset-0 size-5.5 fill-amber-400 dark:fill-amber-500",
-                isHalf && "[clip-path:inset(0_50%_0_0)]",
-              )}
-            />
-          )}
-          {owner && (
-            <>
-              <span
-                role="button"
-                className="absolute top-0 left-0 h-full w-1/2 cursor-pointer"
+        <span key={index} className="relative size-5.5">
+          <span
+            key={isFilled ? starClicks : "stable"}
+            className={twMerge("relative block", isFilled && "animate-pop-in")}
+          >
+            <StarIcon className="size-5.5 fill-mist-200 dark:fill-mist-700" />
+            {isFilled && (
+              <StarIcon
+                className={twMerge(
+                  "absolute inset-0 size-5.5 fill-amber-400 dark:fill-amber-500",
+                  isHalf && "[clip-path:inset(0_50%_0_0)]",
+                )}
+              />
+            )}
+          </span>
+          {owner &&
+            [halfValue, fullValue].map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={rating === value}
+                aria-label={`Rate ${value / 2} out of ${MAX_STARS} stars`}
+                className={twMerge(
+                  "absolute inset-y-0 w-1/2 cursor-pointer",
+                  value === halfValue ? "left-0" : "right-0",
+                )}
                 onClick={() => {
-                  setStarTick((t) => t + 1);
-                  handleUpdate("rating", rating === halfValue ? 0 : halfValue);
+                  setStarClicks((clicks) => clicks + 1);
+                  handleUpdate({ rating: rating === value ? 0 : value });
                 }}
               />
-              <span
-                role="button"
-                className="absolute top-0 right-0 h-full w-1/2 cursor-pointer"
-                onClick={() => {
-                  setStarTick((t) => t + 1);
-                  handleUpdate("rating", rating === fullValue ? 0 : fullValue);
-                }}
-              />
-            </>
-          )}
+            ))}
         </span>
       );
     });
   };
 
-  const renderCheckbox = (favorite: UserMovie["favorite"]) => (
-    <Checkbox
-      tabIndex={-1}
-      checked={favorite}
-      onChange={(e) => handleUpdate("favorite", e)}
-      className={twMerge(
-        "mt-px ml-2 flex items-center",
-        owner ? "cursor-pointer" : "cursor-default",
-      )}
-    >
+  const renderHeart = (favorite: UserMovie["favorite"]) => {
+    const icon = (
       <HeartIcon
         key={+favorite}
         className={twMerge(
@@ -125,25 +106,42 @@ export const MovieRatingControls = ({
             : "fill-mist-200 dark:fill-mist-700",
         )}
       />
-    </Checkbox>
+    );
+
+    return owner ? (
+      <Checkbox
+        aria-label="Favorite"
+        checked={favorite}
+        onChange={(checked) => handleUpdate({ favorite: checked })}
+        className="mt-px ml-2 flex cursor-pointer items-center"
+      >
+        {icon}
+      </Checkbox>
+    ) : (
+      <span className="mt-px ml-2">{icon}</span>
+    );
+  };
+
+  const ratingAndFavorite = (
+    <>
+      {renderStars(optimistic.rating)}
+      {renderHeart(optimistic.favorite)}
+    </>
   );
 
-  const fieldset = (
-    <Fieldset className="mt-3 flex items-center">
-      <Field className="flex">
-        <Watch name={"rating"} control={control} render={renderStars} />
-      </Field>
-      <Field className="w-fit">
-        <Watch name={"favorite"} control={control} render={renderCheckbox} />
-      </Field>
-    </Fieldset>
-  );
+  if (owner) {
+    return <div className="mt-3 flex items-center">{ratingAndFavorite}</div>;
+  }
 
-  return owner ? (
-    fieldset
-  ) : (
-    <Tooltip label="You can only rate or favorite your own movies">
-      {fieldset}
-    </Tooltip>
+  return (
+    <Popover
+      label="You can only rate or favorite your own movies"
+      className="mt-3"
+    >
+      <span className="sr-only">
+        {rating ? `Rated ${rating / 2} out of ${MAX_STARS} stars` : "Not rated"}
+      </span>
+      {ratingAndFavorite}
+    </Popover>
   );
 };
