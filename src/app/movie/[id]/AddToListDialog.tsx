@@ -5,7 +5,7 @@ import {
   ListBulletIcon,
   PlusCircleIcon,
 } from "@heroicons/react/16/solid";
-import { useState } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { toast } from "sonner";
 import { twMerge } from "tailwind-merge";
 
@@ -23,23 +23,28 @@ type AddToListDialogProps = {
 
 export const AddToListDialog = ({ movie, lists }: AddToListDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [addedIds, setAddedIds] = useState<Set<MovieList["id"]>>(
-    () => new Set(lists.filter(({ added }) => added).map(({ id }) => id)),
+  const [optimisticLists, setOptimisticAdded] = useOptimistic(
+    lists,
+    (current, listId: MovieList["id"]) =>
+      current.map((list) =>
+        list.id === listId ? { ...list, added: true } : list,
+      ),
   );
 
-  const handleAddToList = async (listId: MovieList["id"]) => {
-    setAddedIds((prev) => new Set(prev).add(listId));
-    const res = await addMovieAction({ listId, movieId: movie.id });
-    if (res.success) {
-      toast.success("Movie added");
-    } else {
-      setAddedIds((prev) => {
-        const next = new Set(prev);
-        next.delete(listId);
-        return next;
-      });
-      toast.error(res.message);
-    }
+  const handleAddToList = (listId: MovieList["id"]) => {
+    startTransition(async () => {
+      setOptimisticAdded(listId);
+      try {
+        const res = await addMovieAction({ listId, movieId: movie.id });
+        if (res.success) {
+          toast.success("Movie added");
+        } else {
+          toast.error(res.message);
+        }
+      } catch {
+        toast.error("Something went wrong");
+      }
+    });
   };
 
   return (
@@ -69,36 +74,33 @@ export const AddToListDialog = ({ movie, lists }: AddToListDialogProps) => {
           <>
             <div className="-mx-2 mt-2 max-h-60 scrollbar-none overflow-y-auto px-2 pb-5">
               <ul className="flex flex-col gap-0.5">
-                {lists.map(({ id, title }) => {
-                  const isAdded = addedIds.has(id);
-                  return (
-                    <li key={id}>
-                      <button
-                        type="button"
-                        disabled={isAdded}
-                        onClick={() => handleAddToList(id)}
-                        className={twMerge(
-                          "group -mx-2 flex h-10 w-full items-center justify-between gap-2 rounded-md px-2 text-sm",
-                          isAdded
-                            ? "cursor-default"
-                            : "cursor-pointer hover:bg-mist-100 dark:hover:bg-mist-800",
-                        )}
-                      >
-                        <span className="truncate">{title}</span>
-                        {isAdded ? (
-                          <Chip
-                            variant="success"
-                            icon={CheckCircleIcon}
-                            text="Added"
-                            className="shrink-0"
-                          />
-                        ) : (
-                          <PlusCircleIcon className="size-4.5 shrink-0 text-mist-400 group-hover:text-blue-600 dark:text-mist-500 dark:group-hover:text-blue-500" />
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
+                {optimisticLists.map(({ id, title, added }) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      disabled={added}
+                      onClick={() => handleAddToList(id)}
+                      className={twMerge(
+                        "group -mx-2 flex h-10 w-full items-center justify-between gap-2 rounded-md px-2 text-sm",
+                        added
+                          ? "cursor-default"
+                          : "cursor-pointer hover:bg-mist-100 dark:hover:bg-mist-800",
+                      )}
+                    >
+                      <span className="truncate">{title}</span>
+                      {added ? (
+                        <Chip
+                          variant="success"
+                          icon={CheckCircleIcon}
+                          text="Added"
+                          className="shrink-0"
+                        />
+                      ) : (
+                        <PlusCircleIcon className="size-4.5 shrink-0 text-mist-400 group-hover:text-blue-600 dark:text-mist-500 dark:group-hover:text-blue-500" />
+                      )}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
             {lists.length > 5 && <div className="scroll-fade" />}

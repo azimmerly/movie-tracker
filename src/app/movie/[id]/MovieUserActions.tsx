@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircleIcon, PlusCircleIcon } from "@heroicons/react/16/solid";
-import { useState } from "react";
+import { startTransition, useOptimistic } from "react";
 import { toast } from "sonner";
 
 import { addUserMovieAction } from "@/actions/movie";
@@ -18,22 +18,28 @@ export const MovieUserActions = ({
   inLibrary,
   lists,
 }: MovieUserActionsProps) => {
-  const [busy, setBusy] = useState(false);
+  const [optimisticInLibrary, setOptimisticInLibrary] =
+    useOptimistic(inLibrary);
 
-  const handleAddUserMovie = async () => {
-    setBusy(true);
-    const res = await addUserMovieAction({ movieId: movie.id });
-    if (res.success) {
-      toast.success("Added to your movies");
-    } else {
-      toast.error(res.message);
-    }
-    setBusy(false);
+  const handleAddUserMovie = () => {
+    startTransition(async () => {
+      setOptimisticInLibrary(true);
+      try {
+        const res = await addUserMovieAction({ movieId: movie.id });
+        if (res.success) {
+          toast.success("Added to your movies");
+        } else {
+          toast.error(res.message);
+        }
+      } catch {
+        toast.error("Something went wrong");
+      }
+    });
   };
 
   return (
     <div className="flex w-full flex-col gap-2.5">
-      {inLibrary ? (
+      {optimisticInLibrary ? (
         <Chip
           variant="success"
           icon={CheckCircleIcon}
@@ -44,8 +50,6 @@ export const MovieUserActions = ({
         <Button
           className="w-full"
           icon={PlusCircleIcon}
-          busy={busy}
-          disabled={busy}
           onClick={handleAddUserMovie}
         >
           Add to my movies
