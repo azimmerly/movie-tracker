@@ -3,9 +3,10 @@
 import { Button, Field, Input, Label } from "@headlessui/react";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { useSearchParams } from "next/navigation";
-import { type ChangeEvent, useState } from "react";
+import { type ChangeEvent, useState, useTransition } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 import { Typography } from "@/components/ui/Typography";
 import { useDebouncedCallback } from "@/utils/useDebouncedCallback";
 import { useQueryString } from "@/utils/useQueryString";
@@ -26,6 +27,7 @@ export const SearchInput = ({
   const searchParam = searchParams.get("search") ?? "";
   const [search, setSearch] = useState(searchParam);
   const [prevSearchParam, setPrevSearchParam] = useState(searchParam);
+  const [isPending, startTransition] = useTransition();
 
   if (prevSearchParam !== searchParam) {
     setPrevSearchParam(searchParam);
@@ -34,11 +36,17 @@ export const SearchInput = ({
 
   const [debouncedUpdateQueryString, cancelUpdate] = useDebouncedCallback(
     (value: string) => {
+      if (value === searchParam && !isPending) {
+        return;
+      }
+
       const replaced = value ? replaces : [];
-      setQueryParams({
-        search: value,
-        page: null,
-        ...Object.fromEntries(replaced.map((param) => [param, null])),
+      startTransition(() => {
+        setQueryParams({
+          search: value,
+          page: null,
+          ...Object.fromEntries(replaced.map((param) => [param, null])),
+        });
       });
     },
     800,
@@ -53,7 +61,9 @@ export const SearchInput = ({
   const clearSearch = () => {
     cancelUpdate();
     setSearch("");
-    setQueryParams({ search: null, page: null });
+    startTransition(() => {
+      setQueryParams({ search: null, page: null });
+    });
   };
 
   return (
@@ -72,10 +82,14 @@ export const SearchInput = ({
           placeholder={placeholder}
           className="col-start-1 row-start-1 rounded-md border-none bg-white px-7.5 py-2 text-sm text-mist-900 shadow-xs ring-1 ring-mist-300 outline-none ring-inset placeholder:text-mist-400 focus:ring-2 focus:ring-blue-600 focus:ring-inset dark:bg-mist-900 dark:text-white dark:ring-mist-800"
         />
-        <MagnifyingGlassIcon
-          aria-hidden="true"
-          className="pointer-events-none col-start-1 row-start-1 ml-2 size-4 self-center text-mist-400"
-        />
+        {isPending ? (
+          <LoadingSpinner className="pointer-events-none col-start-1 row-start-1 ml-2.5 size-3.5 self-center text-mist-400" />
+        ) : (
+          <MagnifyingGlassIcon
+            aria-hidden="true"
+            className="pointer-events-none col-start-1 row-start-1 ml-2 size-4 self-center text-mist-400"
+          />
+        )}
         {!!search.length && (
           <Button
             onClick={clearSearch}
