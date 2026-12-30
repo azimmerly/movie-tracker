@@ -32,14 +32,17 @@ export const SearchInput = ({
     setSearch(searchParam);
   }
 
-  const debouncedUpdateQueryString = useDebouncedCallback((value: string) => {
-    const replaced = value ? replaces : [];
-    setQueryParams({
-      search: value,
-      page: null,
-      ...Object.fromEntries(replaced.map((param) => [param, null])),
-    });
-  }, 800);
+  const [debouncedUpdateQueryString, cancelUpdate] = useDebouncedCallback(
+    (value: string) => {
+      const replaced = value ? replaces : [];
+      setQueryParams({
+        search: value,
+        page: null,
+        ...Object.fromEntries(replaced.map((param) => [param, null])),
+      });
+    },
+    800,
+  );
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -48,6 +51,7 @@ export const SearchInput = ({
   };
 
   const clearSearch = () => {
+    cancelUpdate();
     setSearch("");
     setQueryParams({ search: null, page: null });
   };
