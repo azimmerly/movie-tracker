@@ -28,6 +28,9 @@ export const getUserProvider = async () => {
 
 export const getUserStats = async (userId: string) => {
   try {
+    const session = await getSession();
+    const includePrivate = session?.user.id === userId;
+
     const [[{ totalMovies, totalRatings, totalFavorites }], [{ totalLists }]] =
       await Promise.all([
         db
@@ -47,7 +50,12 @@ export const getUserStats = async (userId: string) => {
         db
           .select({ totalLists: count() })
           .from(movieList)
-          .where(eq(movieList.userId, userId)),
+          .where(
+            and(
+              eq(movieList.userId, userId),
+              includePrivate ? undefined : eq(movieList.private, false),
+            ),
+          ),
       ]);
 
     return {
