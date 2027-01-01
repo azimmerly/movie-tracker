@@ -50,7 +50,7 @@ const ListsPage = async ({ searchParams }: ListsPageProps) => {
           <AuthPrompt action="create your own list" className="mb-2 w-full" />
         )}
         <div className="flex w-full flex-col items-end justify-end gap-2.25 sm:flex-row">
-          <SearchInput placeholder="List title or username" />
+          <SearchInput placeholder="List title" />
           <ListSortSelect />
         </div>
       </div>

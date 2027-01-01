@@ -7,6 +7,7 @@ import {
   count,
   desc,
   eq,
+  exists,
   ilike,
   inArray,
   lte,
@@ -97,12 +98,18 @@ export const getAllMovieLists = async (
   sort?: string,
 ) => {
   try {
-    const searchFilter = search
-      ? or(
-          ilike(movieList.title, `%${search}%`),
-          ilike(user.name, `%${search}%`),
-        )
-      : undefined;
+    const hasMovies = exists(
+      db
+        .select({ id: listMovie.id })
+        .from(listMovie)
+        .where(eq(listMovie.listId, movieList.id)),
+    );
+
+    const whereClause = and(
+      eq(movieList.private, false),
+      hasMovies,
+      search ? ilike(movieList.title, `%${search}%`) : undefined,
+    );
 
     const [allMovieLists, [{ totalCount }]] = await Promise.all([
       db
@@ -118,16 +125,12 @@ export const getAllMovieLists = async (
         .from(movieList)
         .leftJoin(listMovie, eq(movieList.id, listMovie.listId))
         .innerJoin(user, eq(movieList.userId, user.id))
-        .where(and(eq(movieList.private, false), searchFilter))
+        .where(whereClause)
         .groupBy(movieList.id, user.id)
         .orderBy(...getMovieListOrderBy(sort), asc(movieList.id))
         .limit(pageSize)
         .offset(offset),
-      db
-        .select({ totalCount: count() })
-        .from(movieList)
-        .innerJoin(user, eq(movieList.userId, user.id))
-        .where(and(eq(movieList.private, false), searchFilter)),
+      db.select({ totalCount: count() }).from(movieList).where(whereClause),
     ]);
 
     return {
