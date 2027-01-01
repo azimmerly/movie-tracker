@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/16/solid";
-import { useMemo } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { Typography } from "@/components/ui/Typography";
@@ -24,12 +23,9 @@ export const Pagination = ({
 }: PaginationProps) => {
   const { setQueryParams } = useQueryString();
 
-  const { totalPages, startItem, endItem } = useMemo(() => {
-    const totalPages = Math.ceil(totalCount / pageSize);
-    const startItem = (currentPage - 1) * pageSize + 1;
-    const endItem = Math.min(currentPage * pageSize, totalCount);
-    return { totalPages, startItem, endItem };
-  }, [currentPage, pageSize, totalCount]);
+  const totalPages = Math.ceil(totalCount / pageSize);
+  const startItem = (currentPage - 1) * pageSize + 1;
+  const endItem = Math.min(currentPage * pageSize, totalCount);
 
   const setPage = (page: number) => {
     setQueryParams({ page: page === 1 ? null : page.toString() }, "push");

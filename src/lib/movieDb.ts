@@ -1,6 +1,8 @@
+import "server-only";
+
 import { createFetch } from "@better-fetch/fetch";
 
-import { CACHE_ONE_DAY, CACHE_ONE_WEEK, MOVIE_DB_API_URL } from "@/consts";
+import { CACHE_ONE_DAY, MOVIE_DB_API_URL } from "@/consts";
 import { env } from "@/env";
 import type { Movie } from "@/types";
 import {
@@ -28,7 +30,7 @@ export const fetchMovieDbMovie = (id: Movie["id"]) =>
     params: { id: id.toString() },
     query: { append_to_response: "credits" },
     output: movieDetailsResponseSchema,
-    next: { revalidate: CACHE_ONE_WEEK, tags: [`movie-${id}`] },
+    next: { revalidate: CACHE_ONE_DAY },
   });
 
 export const browseMovieDbMovies = (
